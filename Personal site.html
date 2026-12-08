@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teguh Himawan - Data Center Engineer</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== VARIABEL & RESET ===== */
+  :root {
+    --bg-dark: #0a0a0a;
+    --bg-card: #151515;
+    --bg-card-hover: #1f1f1f;
+    --text-main: #ffffff;
+    --text-muted: #888888;
+    --accent: #ccff00; /* Hijau neon */
+    --border-color: rgba(255, 255, 255, 0.1);
+    
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+  }
+  .logo {
+    font-family: var(--font-heading);
+    font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px;
+    color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 10px;
+  }
+  .logo span { color: var(--accent); }
+  .nav-right {
+    display: flex; align-items: center; gap: 30px;
+  }
+  .nav-links { display: flex; gap: 30px; list-style: none; align-items: center;}
+  .nav-link {
+    color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: color 0.3s; font-family: var(--font-body);
+  }
+  .nav-link.active, .nav-link:hover { color: var(--accent); }
+  .nav-btn {
+    background: transparent; color: var(--accent); padding: 10px 20px;
+    border: 1px solid var(--accent); border-radius: 5px; text-decoration: none; font-size: 0.85rem;
+    display: flex; align-items: center; gap: 10px; font-family: var(--font-body); font-weight: 600;
+    transition: all 0.3s;
+  }
+  .nav-btn:hover { background: var(--accent); color: #000; }
+
+  /* ===== LANGUAGE SWITCHER (ID / GB) ===== */
+  .lang-switch {
+    display: flex; gap: 5px; margin-left: 10px; border-left: 1px solid var(--border-color); padding-left: 20px;
+  }
+  .lang-btn {
+    background: transparent; 
+    border: 1px solid var(--border-color); 
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.85rem; 
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 6px 12px;
+    transition: all 0.3s;
+  }
+  .lang-btn:hover { 
+    border-color: var(--text-main);
+    color: var(--text-main);
+  }
+  .lang-btn.active { 
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+  }
+
+  /* ===== SLIDER CONTAINER ===== */
+  .slider-container { position: relative; height: 100vh; width: 100vw; overflow: hidden; }
+  
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.8s;
+    overflow-y: auto; overflow-x: hidden;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  .content-wrapper { width: 100%; max-width: 1300px; margin: 0 auto; }
+
+  /* ===== ANIMASI SOFT ===== */
+  .soft-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .slide.active .soft-animate {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+  .delay-5 { transition-delay: 0.5s; }
+
+  /* ===== PAGE 1: HOME ===== */
+  .home-layout {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;
+  }
+  
+  .hero-content { display: flex; flex-direction: column; gap: 25px; }
+  
+  .hero-title {
+    font-family: var(--font-heading);
+    font-size: 5rem; font-weight: 700; line-height: 1.05; letter-spacing: -2px;
+    text-transform: uppercase;
+  }
+  .hero-title span { display: block; color: var(--text-muted); }
+  .hero-title span.outline {
+    color: transparent; -webkit-text-stroke: 1px var(--text-muted);
+  }
+  
+  .hero-desc { 
+    max-width: 550px; font-size: 1.1rem; color: var(--text-muted); line-height: 1.6; 
+  }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    border-top: 1px solid var(--border-color); padding-top: 25px; margin-top: 10px;
+  }
+  .stat-box h3 { font-family: var(--font-heading); font-size: 2rem; color: var(--accent); margin-bottom: 5px; }
+  .stat-box p { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
+
+  .hero-photo-container { position: relative; width: 100%; max-width: 400px; margin-left: auto; }
+  .hero-photo-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 15px; padding: 15px; position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    transition: transform 0.4s ease, border-color 0.4s ease;
+  }
+  .hero-photo-card:hover { transform: translateY(-8px); border-color: var(--accent); }
+  
+  .hero-photo-card img {
+    width: 100%; height: auto; border-radius: 10px; display: block;
+    object-fit: cover; aspect-ratio: 4/5; object-position: center top;
+    filter: grayscale(20%) contrast(110%);
+  }
+  
+  .badge-floating {
+    position: absolute; bottom: 30px; left: -20px;
+    background: var(--accent); color: #000; font-weight: 700; font-family: var(--font-heading);
+    padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;
+    box-shadow: 0 10px 20px rgba(204, 255, 0, 0.2);
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-family: var(--font-heading); font-size: 3rem; font-weight: 700; 
+    margin-bottom: 30px; letter-spacing: -1px;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* ===== PAGE 2: SKILLS ===== */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tech-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    padding: 25px; border-radius: 10px; transition: all 0.3s;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .tech-card:hover { background: var(--bg-card-hover); border-color: var(--accent); transform: translateY(-5px); }
+  .tech-card h4 { font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-main); }
+  .tech-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+  .tech-card .tag { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+  /* ===== PAGE 3: EXPERIENCE ===== */
+  .exp-grid-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 10px;
+  }
+  .exp-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 15px; padding: 25px; display: flex; flex-direction: column;
+    transition: all 0.3s; position: relative;
+  }
+  .exp-card:hover { border-color: var(--accent); background: var(--bg-card-hover); transform: translateY(-5px); }
+  
+  .exp-card .date {
+    font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 10px; display: inline-block;
+    background: rgba(204, 255, 0, 0.1); padding: 4px 10px; border-radius: 20px; width: fit-content;
+  }
+  .exp-card h3 { font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 5px; color: #fff; }
+  .exp-card .company { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+  
+  .exp-card ul { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 8px; }
+  .exp-card ul li { color: #aaa; font-size: 0.85rem; line-height: 1.5; position: relative; padding-left: 15px; }
+  .exp-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+
+  .exp-contact-bar {
+    margin-top: 25px; display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px 30px; border-radius: 10px;
+  }
+  .exp-contact-bar div { display: flex; align-items: center; gap: 15px; }
+  .exp-contact-bar span { font-size: 0.9rem; color: var(--text-muted); }
+  .exp-contact-bar strong { font-size: 1rem; color: #fff; }
+
+  /* ===== PAGE 4: EDUCATION & CERT ===== */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+  .cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cert-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    padding: 25px; border-radius: 10px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .cert-card .badge { font-size: 0.75rem; background: #0078d4; color: #fff; padding: 5px 10px; border-radius: 5px; width: fit-content; font-weight: bold;}
+
+  /* ===== PAGE 5: CONTACT ===== */
+  .contact-hero { text-align: center; max-width: 800px; margin: 0 auto; }
+  .contact-hero h2 { font-family: var(--font-heading); font-size: 4rem; margin-bottom: 20px; line-height: 1.1; }
+  .contact-hero p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; }
+  
+  .contact-buttons {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+  .btn-contact {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px 35px; border-radius: 8px; text-decoration: none;
+    font-size: 1.1rem; font-weight: 700; font-family: var(--font-heading);
+    transition: all 0.3s;
+  }
+  .btn-wa { background: #25D366; color: #fff; }
+  .btn-wa:hover { background: #1ebd55; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2); }
+  .btn-email { background: var(--accent); color: #000; }
+  .btn-email:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(204, 255, 0, 0.2); }
+
+  /* ===== NAVIGASI SLIDER ===== */
+  .slider-nav {
+    position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 20px; z-index: 100;
+    background: var(--bg-card); padding: 8px 20px; border-radius: 40px;
+    border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .slider-nav button {
+    background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: #fff;
+    display: flex; align-items: center; justify-content: center; transition: color 0.3s;
+  }
+  .slider-nav button:hover { color: var(--accent); }
+  .dots { display: flex; gap: 10px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #333; cursor: pointer; transition: all 0.3s;
+  }
+  .dot.active { background: var(--accent); transform: scale(1.3); box-shadow: 0 0 10px var(--accent); }
+
+  /* Responsif Mobile */
+  @media (max-width: 1024px) {
+    .home-layout { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero-title { font-size: 4rem; }
+    .hero-photo-container { margin: 0 auto; }
+    .hero-stats { justify-content: center; }
+    .badge-floating { left: 10px; }
+    .exp-grid-3 { grid-template-columns: 1fr; }
+    .exp-contact-bar { flex-direction: column; gap: 15px; align-items: flex-start; }
+  }
+  @media (max-width: 768px) {
+    .navbar { padding: 15px 5%; flex-wrap: wrap; gap: 15px; }
+    .nav-links { display: none; }
+    .nav-right { width: 100%; justify-content: space-between; }
+    .lang-switch { border-left: none; padding-left: 0; margin-left: 0; }
+    .hero-title { font-size: 2.8rem; }
+    .section-title { font-size: 2.2rem; }
+    .grid-3, .edu-grid, .cert-grid { grid-template-columns: 1fr; }
+    .contact-hero h2 { font-size: 2.5rem; }
+    .hero-stats { grid-template-columns: 1fr; gap: 15px; }
+    .contact-buttons { flex-direction: column; }
+    .btn-contact { width: 100%; }
+    .slide { padding-top: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#home" class="logo" data-page="0">TEGUH<span>.</span>HIMAWAN</a>
+  
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active" data-page="0" data-i18n="nav_home">Home</a></li>
+      <li><a href="#skills" class="nav-link" data-page="1" data-i18n="nav_exp">Expertise</a></li>
+      <li><a href="#experience" class="nav-link" data-page="2" data-i18n="nav_work">Experience</a></li>
+      <li><a href="#education" class="nav-link" data-page="3" data-i18n="nav_cred">Credentials</a></li>
+    </ul>
+    
+    <a href="#contact" class="nav-btn" data-page="4" data-i18n="nav_contact">Contact Me</a>
+
+    <!-- Language Switcher (ID / GB) -->
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLanguage('id')" title="Bahasa Indonesia">IDN</button>
+      <button class="lang-btn" onclick="setLanguage('en')" title="English">ENG</button>
+      
+    </div>
+  </div>
+</nav>
+
+<!-- SLIDER CONTAINER -->
+<div class="slider-container" id="slider">
+
+  <!-- PAGE 0: HOME -->
+  <section class="slide active" id="home" data-index="0">
+    <div class="content-wrapper">
+      <div class="home-layout">
+        
+        <!-- Kiri: Teks -->
+        <div class="hero-content">
+          <h1 class="hero-title soft-animate delay-1">
+            <span data-i18n="hero_title1">Beyond</span>
+            <span data-i18n="hero_title2">Infrastructure</span>
+            <span class="outline" data-i18n="hero_title3">Engineering</span>
+          </h1>
+          <p class="hero-desc soft-animate delay-2" data-i18n="hero_desc">
+            Data Center Engineer dengan pengalaman 5 tahun dalam menjaga ketersediaan sistem dan kelangsungan operasional infrastruktur IT. Merancang serta mengelola sistem, jaringan, dan keamanan IT sesuai standar industri.
+          </p>
+          
+          <div class="hero-stats soft-animate delay-3">
+            <div class="stat-box">
+              <h3>5+</h3>
+              <p data-i18n="stat_year">Tahun Pengalaman</p>
+            </div>
+            <div class="stat-box">
+              <h3>3</h3>
+              <p data-i18n="stat_company">Perusahaan</p>
+            </div>
+            <div class="stat-box">
+              <h3>3</h3>
+              <p data-i18n="stat_cert">Sertifikasi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Foto -->
+        <div class="hero-photo-container soft-animate delay-4">
+          <div class="hero-photo-card">
+<img src="https://6b17ca05c19b8a26c9a247c7.imgix.net/profile/WhatsApp%20Image%202026-12-08%20at%201.41.56%20PM.jpeg" alt="" />            <div class="badge-floating" data-i18n="badge_role">Data Center Engineer</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 1: SKILLS -->
+  <section class="slide" id="skills" data-index="1">
+    <div class="content-wrapper">
+      <h2 class="section-title soft-animate delay-1"><span data-i18n="skill_title1">Technical</span> <span data-i18n="skill_title2">Expertise</span></h2>
+      
+      <div class="grid-3">
+        <div class="tech-card soft-animate delay-2">
+          <span class="tag" data-i18n="tag_infra">Infrastructure</span>
+          <h4 data-i18n="skill1_h">Operasional Data Center</h4>
+          <p data-i18n="skill1_p">Pemeliharaan rutin peralatan fasilitas operasional (Trafo, Genset, UPS, HVAC, sistem Pemadam Kebakaran) sesuai standar ANSI/TIA-942:2017.</p>
+        </div>
+        <div class="tech-card soft-animate delay-2">
+          <span class="tag" data-i18n="tag_monitor">Monitoring</span>
+          <h4 data-i18n="skill2_h">PRTG & Dell iDRAC</h4>
+          <p data-i18n="skill2_p">Monitoring perangkat kritis dan anomali sistem secara real-time. Menangani kondisi abnormal dengan cepat untuk mencegah downtime.</p>
+        </div>
+        <div class="tech-card soft-animate delay-2">
+          <span class="tag" data-i18n="tag_sec">Security</span>
+          <h4 data-i18n="skill3_h">Akses Kontrol & FSS</h4>
+          <p data-i18n="skill3_p">Implementasi Sistem Manajemen Keamanan Informasi (ISO/IEC 27001:2022) serta pengelolaan akses kontrol fisik ruang server.</p>
+        </div>
+        <div class="tech-card soft-animate delay-3">
+          <span class="tag" data-i18n="tag_manage">Management</span>
+          <h4 data-i18n="skill4_h">Manajemen Insiden & Aset</h4>
+          <p data-i18n="skill4_p">Eskalasi tiket pemeliharaan, pencatatan inventaris aset secara akurat, audit fisik, serta koordinasi dengan vendor dan lintas divisi.</p>
+        </div>
+        <div class="tech-card soft-animate delay-3">
+          <span class="tag" data-i18n="tag_doc">Documentation</span>
+          <h4 data-i18n="skill5_h">Mapping & Topologi</h4>
+          <p data-i18n="skill5_p">Pembuatan dokumentasi perubahan DC, pemetaan perangkat, topologi jaringan, dan tata letak ruangan menggunakan Microsoft Visio.</p>
+        </div>
+        <div class="tech-card soft-animate delay-3">
+          <span class="tag" data-i18n="tag_report">Reporting</span>
+          <h4 data-i18n="skill6_h">Manajemen Laporan</h4>
+          <p data-i18n="skill6_p">Penyusunan laporan harian/bulanan terkait infrastruktur, insiden, dan penyelesaian pekerjaan bagi stakeholder terkait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: EXPERIENCE -->
+  <section class="slide" id="experience" data-index="2">
+    <div class="content-wrapper">
+      <h2 class="section-title soft-animate delay-1"><span data-i18n="exp_title1">Professional</span> <span data-i18n="exp_title2">Experience</span></h2>
+      
+      <div class="exp-grid-3">
+        <!-- Card 1 -->
+        <div class="exp-card soft-animate delay-2">
+          <span class="date" data-i18n="exp1_date">Ags 2025 - Sekarang</span>
+          <h3 data-i18n="exp1_role">Data Center Engineer</h3>
+          <span class="company">PT Trinity Sentra Mulia</span>
+          <ul>
+            <li data-i18n="exp1_li1">Mendukung implementasi ISO/IEC 27001:2022.</li>
+            <li data-i18n="exp1_li2">Koordinator tim teknis menyusun laporan harian/bulanan.</li>
+            <li data-i18n="exp1_li3">Eskalasi open tiket hardware, storage & software.</li>
+            <li data-i18n="exp1_li4">Dokumentasi anomali & rencana kapasitas server.</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="exp-card soft-animate delay-3">
+          <span class="date" data-i18n="exp2_date">Jul 2023 - Apr 2025</span>
+          <h3 data-i18n="exp2_role">Data Center Engineer</h3>
+          <span class="company">PT Energi Jaring Komunikasi</span>
+          <ul>
+            <li data-i18n="exp2_li1">Menyusun dokumentasi perubahan DC (topologi & tata letak).</li>
+            <li data-i18n="exp2_li2">Memelihara inventaris aset secara akurat & audit fisik.</li>
+            <li data-i18n="exp2_li3">Memantau perangkat kritis (Akses kontrol, UPS, Genset, PAC).</li>
+            <li data-i18n="exp2_li4">Menangani kondisi abnormal dengan cepat.</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="exp-card soft-animate delay-4">
+          <span class="date" data-i18n="exp3_date">Data Center Technician</span>
+          <h3 data-i18n="exp3_role">Data Center Technician</h3>
+          <span class="company">PT Bali Towerindo Sentra</span>
+          <ul>
+            <li data-i18n="exp3_li1">Menjalankan aturan standar Ansi/Tia 942:2017 (EPI).</li>
+            <li data-i18n="exp3_li2">Monitoring sistem & fasilitas sesuai jadwal.</li>
+            <li data-i18n="exp3_li3">Pemeliharaan rutin (Trafo, Genset, UPS, HVAC, FSS).</li>
+            <li data-i18n="exp3_li4">Membuat laporan kondisi sistem & eskalasi masalah.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kontak Bar Bawah -->
+      <div class="exp-contact-bar soft-animate delay-5">
+        <div>
+          <span data-i18n="contact_email">📧 Email:</span> <strong>himteguh18@gmail.com</strong>
+        </div>
+        <div>
+          <span data-i18n="contact_phone">📱 WhatsApp:</span> <strong>0895414781287</strong>
+        </div>
+        <div>
+          <span data-i18n="contact_loc">📍 Lokasi:</span> <strong>Gambir, Jakarta Pusat </strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: EDUCATION & CERTIFICATION -->
+  <section class="slide" id="education" data-index="3">
+    <div class="content-wrapper">
+      <h2 class="section-title soft-animate delay-1"><span data-i18n="edu_title1">Education &</span> <span data-i18n="edu_title2">Credentials</span></h2>
+      
+      <div class="edu-grid">
+        <div class="tech-card soft-animate delay-2">
+          <span class="tag" data-i18n="tag_univ">Universitas</span>
+          <h4 data-i18n="edu1_h">Universitas Terbuka</h4>
+          <p data-i18n="edu1_p">S1 Sistem Informasi - Fakultas Sains dan Teknologi. Mempelajari analisis dan perancangan sistem informasi, manajemen basis data, jaringan komputer, serta penerapan teknologi informasi.</p>
+        </div>
+        <div class="tech-card soft-animate delay-2">
+          <span class="tag" data-i18n="tag_smk">SMK</span>
+          <h4 data-i18n="edu2_h">SMK Wiyata Krida Manggala Bogor</h4>
+          <p data-i18n="edu2_p">Jurusan Rekayasa Perangkat Lunak. Mempelajari dasar pemrograman, pengembangan aplikasi web/desktop, basis data, serta praktik SDLC.</p>
+        </div>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card soft-animate delay-3">
+          <span class="badge">Microsoft</span>
+          <h4 data-i18n="cert1_h">Database Fundamentals</h4>
+          <p data-i18n="cert1_p">Menguasai konsep dan keterampilan dasar pengelolaan basis data, termasuk basis data relasional (Microsoft SQL Server).</p>
+        </div>
+        <div class="cert-card soft-animate delay-3">
+          <span class="badge">Microsoft</span>
+          <h4 data-i18n="cert2_h">HTML5 Application Development</h4>
+          <p data-i18n="cert2_p">Menguasai pengembangan aplikasi klien lintas perangkat layar sentuh menggunakan HTML5, CSS3, dan JavaScript.</p>
+        </div>
+        <div class="cert-card soft-animate delay-4" style="grid-column: span 2;">
+          <span class="badge" style="background:#555;" data-i18n="cert3_badge">Network Course</span>
+          <h4 data-i18n="cert3_h">Deploy MPO Connectivity for High Speed Networks</h4>
+          <p data-i18n="cert3_p">Pemahaman mengenai konektivitas multifiber dalam satu konektor guna mendukung aplikasi dengan bandwidth dan density yang lebih tinggi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: CONTACT -->
+  <section class="slide" id="contact" data-index="4">
+    <div class="content-wrapper">
+      <div class="contact-hero">
+        <h2 class="soft-animate delay-1" data-i18n="contact_title">Hubungi Saya</h2>
+        <p class="soft-animate delay-2" data-i18n="contact_desc">Terbuka untuk diskusi seputar manajemen infrastruktur Data Center, kerja sama, maupun peluang karier. Silakan hubungi saya melalui:</p>
+        
+        <div class="contact-buttons soft-animate delay-3">
+          <a href="https://wa.me/62895414781287" target="_blank" rel="noopener noreferrer" class="btn-contact btn-wa" data-i18n="btn_wa">
+            💬 WhatsApp
+          </a>
+          <a href="https://mailto:himteguh18@gmail.com" class="btn-contact btn-email" data-i18n="btn_email">
+            ✉️ Email
+          </a>
+          
+        </div>
+        
+        <div class="soft-animate delay-4" style="margin-top: 60px; color: var(--text-muted); font-size: 0.9rem;">
+          <p data-i18n="footer">© 2026 Teguh Himawan. Data Center Engineer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- NAVIGASI SLIDER -->
+<div class="slider-nav">
+  <button id="prevBtn">←</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn">→</button>
+</div>
+
+<script>
+  // ==========================================
+  // 1. DATA TRANSLASI (KAMUS BAHASA)
+  // ==========================================
+  const translations = {
+    id: {
+      nav_home: "Home",
+      nav_exp: "Keahlian",
+      nav_work: "Pengalaman",
+      nav_cred: "Pendidikan",
+      nav_contact: "Hubungi Saya",
+      hero_title1: "Beyond",
+      hero_title2: "Infrastructure",
+      hero_title3: "Engineering",
+      hero_desc: "Data Center Engineer dengan pengalaman 5 tahun dalam menjaga ketersediaan sistem dan kelangsungan operasional infrastruktur IT. Merancang serta mengelola sistem, jaringan, dan keamanan IT sesuai standar industri.",
+      stat_year: "Tahun Pengalaman",
+      stat_company: "Perusahaan",
+      stat_cert: "Sertifikasi",
+      badge_role: "Data Center Engineer",
+      skill_title1: "Technical",
+      skill_title2: "Expertise",
+      tag_infra: "Infrastruktur",
+      skill1_h: "Operasional Data Center",
+      skill1_p: "Pemeliharaan rutin peralatan fasilitas operasional (Trafo, Genset, UPS, HVAC, sistem Pemadam Kebakaran) sesuai standar ANSI/TIA-942:2017.",
+      tag_monitor: "Monitoring",
+      skill2_h: "PRTG & Dell iDRAC",
+      skill2_p: "Monitoring perangkat kritis dan anomali sistem secara real-time. Menangani kondisi abnormal dengan cepat untuk mencegah downtime.",
+      tag_sec: "Keamanan",
+      skill3_h: "Akses Kontrol & FSS",
+      skill3_p: "Implementasi Sistem Manajemen Keamanan Informasi (ISO/IEC 27001:2022) serta pengelolaan akses kontrol fisik ruang server.",
+      tag_manage: "Manajemen",
+      skill4_h: "Manajemen Insiden & Aset",
+      skill4_p: "Eskalasi tiket pemeliharaan, pencatatan inventaris aset secara akurat, audit fisik, serta koordinasi dengan vendor dan lintas divisi.",
+      tag_doc: "Dokumentasi",
+      skill5_h: "Mapping & Topologi",
+      skill5_p: "Pembuatan dokumentasi perubahan DC, pemetaan perangkat, topologi jaringan, dan tata letak ruangan menggunakan Microsoft Visio.",
+      tag_report: "Pelaporan",
+      skill6_h: "Manajemen Laporan",
+      skill6_p: "Penyusunan laporan harian/bulanan terkait infrastruktur, insiden, dan penyelesaian pekerjaan bagi stakeholder terkait.",
+      exp_title1: "Professional",
+      exp_title2: "Experience",
+      exp1_date: "Agustus 2025 - Sekarang",
+      exp1_role: "Data Center Engineer",
+      exp1_li1: "Mendukung implementasi ISO/IEC 27001:2022.",
+      exp1_li2: "Koordinator tim teknis menyusun laporan harian/bulanan.",
+      exp1_li3: "Eskalasi open tiket hardware, storage & software.",
+      exp1_li4: "Dokumentasi anomali & rencana kapasitas server.",
+      exp2_date: "Juli 2023 - April 2025",
+      exp2_role: "Data Center Engineer",
+      exp2_li1: "Menyusun dokumentasi perubahan DC (topologi & tata letak).",
+      exp2_li2: "Memelihara inventaris aset secara akurat & audit fisik.",
+      exp2_li3: "Memantau perangkat kritis (Akses kontrol, UPS, Genset, PAC).",
+      exp2_li4: "Menangani kondisi abnormal dengan cepat.",
+      exp3_date: "Agustus 2018 - April 2020",
+      exp3_role: "Data Center Technician",
+      exp3_li1: "Menjalankan aturan standar Ansi/Tia 942:2017 (EPI).",
+      exp3_li2: "Monitoring sistem & fasilitas sesuai jadwal.",
+      exp3_li3: "Pemeliharaan rutin (Trafo, Genset, UPS, HVAC, FSS).",
+      exp3_li4: "Membuat laporan kondisi sistem & eskalasi masalah.",
+      contact_email: "📧 Email:",
+      contact_phone: "📱 Telepon:",
+      contact_loc: "📍 Lokasi:",
+      edu_title1: "Pendidikan &",
+      edu_title2: "Sertifikasi",
+      tag_univ: "Universitas",
+      edu1_h: "Universitas Terbuka",
+      edu1_p: "S1 Sistem Informasi - Fakultas Sains dan Teknologi. Mempelajari analisis dan perancangan sistem informasi, manajemen basis data, jaringan komputer, serta penerapan teknologi informasi.",
+      tag_smk: "SMK",
+      edu2_h: "SMK Wiyata Krida Manggala Bogor",
+      edu2_p: "Jurusan Rekayasa Perangkat Lunak. Mempelajari dasar pemrograman, pengembangan aplikasi web/desktop, basis data, serta praktik SDLC.",
+      cert1_h: "Database Fundamentals",
+      cert1_p: "Menguasai konsep dan keterampilan dasar pengelolaan basis data, termasuk basis data relasional (Microsoft SQL Server).",
+      cert2_h: "HTML5 Application Development",
+      cert2_p: "Menguasai pengembangan aplikasi klien lintas perangkat layar sentuh menggunakan HTML5, CSS3, dan JavaScript.",
+      cert3_badge: "Kursus Jaringan",
+      cert3_h: "Deploy MPO Connectivity for High Speed Networks",
+      cert3_p: "Pemahaman mengenai konektivitas multifiber dalam satu konektor guna mendukung aplikasi dengan bandwidth dan density yang lebih tinggi.",
+      contact_title: "Hubungi Saya",
+      contact_desc: "Terbuka untuk diskusi seputar manajemen infrastruktur Data Center, kerja sama, maupun peluang karier. Silakan hubungi saya melalui:",
+      btn_wa: "💬 WhatsApp",
+      btn_email: "✉️ Email",
+      footer: "© 2024 Teguh Himawan. Data Center Engineer."
+    },
+    en: {
+      nav_home: "Home",
+      nav_exp: "Expertise",
+      nav_work: "Experience",
+      nav_cred: "Credentials",
+      nav_contact: "Contact Me",
+      hero_title1: "Beyond",
+      hero_title2: "Infrastructure",
+      hero_title3: "Engineering",
+      hero_desc: "Data Center Engineer with 5 years of experience in maintaining system availability and operational continuity of IT infrastructure. Designing and managing IT infrastructure, network, and security systems according to industry standards.",
+      stat_year: "Years of Experience",
+      stat_company: "Companies",
+      stat_cert: "Certifications",
+      badge_role: "Data Center Engineer",
+      skill_title1: "Technical",
+      skill_title2: "Expertise",
+      tag_infra: "Infrastructure",
+      skill1_h: "Data Center Operations",
+      skill1_p: "Routine maintenance of operational facility equipment (Transformers, Generators, UPS, HVAC, Fire Suppression systems) according to ANSI/TIA-942:2017 standards.",
+      tag_monitor: "Monitoring",
+      skill2_h: "PRTG & Dell iDRAC",
+      skill2_p: "Real-time monitoring of critical devices and system anomalies. Quickly handling abnormal conditions to prevent downtime.",
+      tag_sec: "Security",
+      skill3_h: "Access Control & FSS",
+      skill3_p: "Implementation of Information Security Management Systems (ISO/IEC 27001:2022) and management of physical access control to server rooms.",
+      tag_manage: "Management",
+      skill4_h: "Incident & Asset Management",
+      skill4_p: "Escalation of maintenance tickets, accurate asset inventory recording, physical audits, and coordination with vendors and cross-divisional teams.",
+      tag_doc: "Documentation",
+      skill5_h: "Mapping & Topology",
+      skill5_p: "Creating documentation for DC changes, device mapping, network topology, and room layout using Microsoft Visio.",
+      tag_report: "Reporting",
+      skill6_h: "Report Management",
+      skill6_p: "Preparation of daily/monthly reports regarding infrastructure, incidents, and work completion for relevant stakeholders.",
+      exp_title1: "Professional",
+      exp_title2: "Experience",
+      exp1_date: "Aug 2025 - Present",
+      exp1_role: "Data Center Engineer",
+      exp1_li1: "Supported the preparation and implementation of ISO/IEC 27001:2022.",
+      exp1_li2: "Coordinated the technical team in compiling daily/monthly reports.",
+      exp1_li3: "Escalated open tickets for hardware, storage, and software maintenance.",
+      exp1_li4: "Documented anomalies and server capacity plans and recommended actions.",
+      exp2_date: "Jul 2023 - Apr 2025",
+      exp2_role: "Data Center Engineer",
+      exp2_li1: "Prepared and updated documentation for every change in the Data Center (topology & layout).",
+      exp2_li2: "Maintained accurate Data Center asset inventory records, including physical audits.",
+      exp2_li3: "Monitored critical devices (Access Control, UPS, Generator, PAC, and Fire Suppression).",
+      exp2_li4: "Handled abnormal conditions promptly.",
+      exp3_date: "Data Center Technician",
+      exp3_role: "Data Center Technician",
+      exp3_li1: "Understood and executed rules in the Data Center Operation Policy based on ANSI/TIA 942:2017 (EPI).",
+      exp3_li2: "Executed system and facility monitoring processes according to schedules.",
+      exp3_li3: "Performed routine maintenance of operational facilities (Transformers, Generators, UPS, HVAC, FSS).",
+      exp3_li4: "Created reports on all system conditions and issue escalations.",
+      contact_email: "📧 Email:",
+      contact_phone: "📱 Phone:",
+      contact_loc: "📍 Location:",
+      edu_title1: "Education &",
+      edu_title2: "Credentials",
+      tag_univ: "University",
+      edu1_h: "Universitas Terbuka",
+      edu1_p: "Bachelor of Information Systems - Faculty of Science and Technology. Studied information system analysis and design, database management, computer networks, and IT implementation.",
+      tag_smk: "Vocational School",
+      edu2_h: "SMK Wiyata Krida Manggala Bogor",
+      edu2_p: "Software Engineering Major. Studied programming basics, web/desktop application development, databases, and SDLC practices.",
+      cert1_h: "Database Fundamentals",
+      cert1_p: "Mastered basic concepts and skills in database management, including relational databases (Microsoft SQL Server).",
+      cert2_h: "HTML5 Application Development",
+      cert2_p: "Mastered cross-device touch-screen client application development using HTML5, CSS3, and JavaScript.",
+      cert3_badge: "Network Course",
+      cert3_h: "Deploy MPO Connectivity for High Speed Networks",
+      cert3_p: "Course designed to provide understanding of multifiber connectivity in a single connector to support higher bandwidth and density applications.",
+      contact_title: "Contact Me",
+      contact_desc: "Open for discussions regarding Data Center infrastructure management, collaborations, or career opportunities. Feel free to reach out via:",
+      btn_wa: "💬 WhatsApp",
+      btn_email: "✉️ Email",
+      footer: "© 2026 Teguh Himawan. Data Center Engineer."
+    }
+  };
+
+  // ==========================================
+  // 2. FUNGSI GANTI BAHASA
+  // ==========================================
+  function setLanguage(lang) {
+    // Ganti teks berdasarkan atribut data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    // Ubah status aktif tombol
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    const activeBtn = document.querySelector(`.lang-btn[onclick="setLanguage('${lang}')"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    // Simpan preferensi di LocalStorage
+    localStorage.setItem('preferredLang', lang);
+  }
+
+  // Terapkan bahasa yang tersimpan saat halaman dimuat
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('preferredLang') || 'id';
+    setLanguage(savedLang);
+  });
+
+  // ==========================================
+  // 3. LOGIKA SLIDER & ANIMASI
+  // ==========================================
+  const slides = document.querySelectorAll('.slide');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const navBtn = document.querySelector('.nav-btn');
+  const logoBtn = document.querySelector('.logo');
+  const dotsContainer = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.classList.add('dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.dot');
+
+  function goToSlide(index) {
+    if (index < 0) index = totalSlides - 1;
+    if (index >= totalSlides) index = 0;
+    if (index === currentIndex) return;
+
+    slides[currentIndex].classList.remove('active');
+    navLinks[currentIndex]?.classList.remove('active');
+    dots[currentIndex]?.classList.remove('active');
+
+    currentIndex = index;
+    slides[currentIndex].classList.add('active');
+    navLinks[currentIndex]?.classList.add('active');
+    dots[currentIndex]?.classList.add('active');
+
+    triggerSoftAnimation();
+  }
+
+  function triggerSoftAnimation() {
+    const activeSlide = slides[currentIndex];
+    if (!activeSlide) return;
+    const animElements = activeSlide.querySelectorAll('.soft-animate');
+    animElements.forEach(el => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      void el.offsetWidth; 
+      el.style.transition = ''; 
+      el.style.opacity = '';
+      el.style.transform = '';
+    });
+  }
+
+  nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+  prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToSlide(parseInt(link.dataset.page));
+    });
+  });
+
+  if(navBtn) {
+    navBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToSlide(parseInt(navBtn.dataset.page));
+    });
+  }
+  
+  if(logoBtn) {
+    logoBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToSlide(parseInt(logoBtn.dataset.page));
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+    if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+  });
+
+  window.addEventListener('load', triggerSoftAnimation);
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+  document.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 60) {
+      diff < 0 ? goToSlide(currentIndex + 1) : goToSlide(currentIndex - 1);
+    }
+  });
+
+  let wheelLock = false;
+  window.addEventListener('wheel', (e) => {
+    if (wheelLock) return;
+    if (Math.abs(e.deltaY) < 30) return;
+    wheelLock = true;
+    e.deltaY > 0 ? goToSlide(currentIndex + 1) : goToSlide(currentIndex - 1);
+    setTimeout(() => (wheelLock = false), 900);
+  }, { passive: true });
+</script>
+</body>
+</html>
